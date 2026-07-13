@@ -982,6 +982,7 @@
         right: 14px;
         top: calc(100% + 10px);
         display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 12px;
         border: 1px solid var(--line);
         border-radius: 22px;
@@ -989,7 +990,15 @@
         box-shadow: var(--shadow);
       }
 
-      .nav-links.open { display: flex; }
+      .nav-links.open { display: grid; }
+
+      .nav-links a {
+        min-width: 0;
+        padding: 11px 8px;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
       .menu-btn { display: inline-grid; }
 
       .featured {
