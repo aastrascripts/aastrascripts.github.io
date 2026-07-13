@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Astra Scripts: working and trusted Adopt Me scripts with extra Roblox game cards below." />
+  <title>Astra Scripts</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050716;
+      --panel: rgba(8, 15, 34, 0.82);
+      --line: rgba(56, 189, 248, 0.18);
+      --line-bright: rgba(94, 234, 212, 0.42);
+      --text: #f7fbff;
+      --muted: #a7bfd0;
+      --soft: #7d95a8;
+      --accent: #5eead4;
+      --accent-2: #38bdf8;
+      --accent-3: #8b5cf6;
+      --gold: #facc15;
+      --danger: #fb7185;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --maxw: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.18), transparent 24%),
+        radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.16), transparent 25%),
+        radial-gradient(circle at 54% 100%, rgba(250, 204, 21, 0.1), transparent 30%),
+        linear-gradient(126deg, #050716 0%, #0a1028 46%, #071b2c 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(rgba(125, 211, 252, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 211, 252, 0.16) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 86%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(480px 480px at var(--mx, 76%) var(--my, 18%), rgba(94, 234, 212, 0.12), transparent 48%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { border: 0; }
+
+    .wrap {
+      width: min(var(--maxw), calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .glass {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(7, 15, 34, 0.9), rgba(4, 10, 24, 0.95));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -110px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 62%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding-top: 14px;
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(3, 12, 28, 0.76);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.26);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      font-size: 1.06rem;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand em {
+      color: var(--accent-2);
+      font-style: italic;
+    }
+
+    .brand-mark,
+    .hero-mark {
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: linear-gradient(180deg, #122447, #080d1f);
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.16);
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+    }
+
+    .hero-mark {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 26px;
+      border-radius: 32px;
+      animation: floatMark 6s ease-in-out infinite;
+    }
+
+    .logo {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 10px rgba(94, 234, 212, 0.34));
+    }
+
+    .hero-mark .logo {
+      width: 76px;
+      height: 76px;
+      filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.4));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 13px;
+      border-radius: 999px;
+      color: #c8d9e8;
+      font-size: 0.94rem;
+      font-weight: 800;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .menu-btn,
+    .back-top {
+      display: inline-grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: white;
+      background: rgba(12, 22, 48, 0.86);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .icon-btn:hover,
+    .menu-btn:hover,
+    .back-top:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(20, 34, 72, 0.92);
+    }
+
+    .menu-btn { display: none; }
+
+    .hero {
+      min-height: calc(100vh - 34px);
+      display: grid;
+      place-items: center;
+      padding: 70px 0 64px;
+      text-align: center;
+    }
+
+    .hero-card {
+      width: min(960px, 100%);
+      padding: 48px 28px 28px;
+    }
+
+    .eyebrow,
+    .badge,
+    .chip,
+    .tag-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(14, 30, 58, 0.72);
+      color: #c8f7ff;
+      font-weight: 900;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      padding: 9px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 9vw, 6.4rem);
+      line-height: 0.88;
+      letter-spacing: 0;
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .accent {
+      color: var(--accent-2);
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.24);
+    }
+
+    .hero-subtitle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(740px, 100%);
+      margin: 18px auto 0;
+      color: var(--accent);
+      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+      font-weight: 900;
+      line-height: 1.7;
+      text-shadow: 0 0 18px rgba(94, 234, 212, 0.26);
+    }
+
+    .hero-sparkle {
+      color: var(--accent);
+      font-size: 1.1em;
+      text-shadow: 0 0 18px rgba(94, 234, 212, 0.36);
+    }
+
+    .hero-meta {
+      margin: 16px 0 22px;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.78rem;
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .ticker {
+      width: min(840px, 100%);
+      margin: 0 auto 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(5, 13, 32, 0.76);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      padding: 12px 20px;
+      color: #def8ff;
+      font-size: 0.86rem;
+      font-weight: 900;
+      white-space: nowrap;
+      animation: tickerMove 28s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-icon {
+      display: inline-grid;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      border-radius: 9px;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(94, 234, 212, 0.2);
+      font-size: 0.72rem;
+      font-weight: 1000;
+      line-height: 1;
+    }
+
+    .hero-actions,
+    .filters,
+    .stats-row,
+    .btn-row,
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-actions {
+      margin: 26px 0 36px;
+    }
+
+    .hero-actions .hero-cta {
+      min-width: 176px;
+    }
+
+    .btn,
+    .hero-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      overflow: hidden;
+      border-radius: 16px;
+      color: white;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent));
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.22);
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn::after,
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.22) 42%, transparent 66%);
+      transform: translateX(-120%);
+      transition: transform 0.48s ease;
+    }
+
+    .btn:hover,
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn:hover::after,
+    .hero-cta:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn.secondary,
+    .hero-cta.secondary {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(12, 25, 54, 0.96), rgba(6, 13, 31, 0.94));
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .gradient-word {
+      background: linear-gradient(90deg, var(--accent-3), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(650px, 100%);
+      margin: 0 auto 18px;
+      padding: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 999px;
+      background: rgba(5, 13, 26, 0.92);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+
+    .search input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 48px;
+      padding: 0 8px 0 14px;
+      outline: none;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      font-weight: 700;
+    }
+
+    .search input::placeholder { color: #8299ad; }
+
+    .search button {
+      flex: 0 0 auto;
+      min-width: 64px;
+      height: 46px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      cursor: pointer;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.24);
+    }
+
+    .filters { margin-bottom: 18px; }
+
+    .tag-filter {
+      padding: 10px 14px;
+      color: #c4e5f1;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tag-filter.active,
+    .tag-filter:hover {
+      color: #ffffff;
+      border-color: var(--line-bright);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .stats-row { margin-top: 14px; }
+
+    .stat {
+      min-width: 146px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(7, 18, 39, 0.74);
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-bright);
+    }
+
+    .counter {
+      display: block;
+      margin-bottom: 4px;
+      color: white;
+      font-size: 1.34rem;
+      font-weight: 900;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 34px 0 58px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      min-width: max-content;
+      margin: 0;
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      line-height: 1;
+      letter-spacing: 0;
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .section-head .line {
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.72), rgba(94, 234, 212, 0.34), transparent 88%);
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .feature-media {
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.12)),
+        radial-gradient(circle at 50% 40%, rgba(94, 234, 212, 0.2), transparent 34%);
+    }
+
+    .featured-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.35s ease;
+    }
+
+    .feature-media:hover .featured-image { transform: scale(1.035); }
+
+    .orbital {
+      position: relative;
+      width: min(300px, 72vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 50%;
+    }
+
+    .orbital::before,
+    .orbital::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 1px dashed rgba(94, 234, 212, 0.26);
+      border-radius: 50%;
+      animation: spin 18s linear infinite;
+    }
+
+    .orbital::after {
+      inset: 64px;
+      animation-duration: 12s;
+      animation-direction: reverse;
+    }
+
+    .orbital-core {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: 128px;
+      height: 128px;
+      place-items: center;
+      border: 1px solid var(--line-bright);
+      border-radius: 34px;
+      background: linear-gradient(180deg, #142d54, #080d1f);
+      box-shadow: 0 0 48px rgba(56, 189, 248, 0.28);
+    }
+
+    .core-logo {
+      width: 70px;
+      height: 70px;
+      filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.34));
+    }
+
+    .featured-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .featured-copy h3,
+    .script-card h3,
+    .download-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 2.3vw, 2.55rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+      font-style: italic;
+      font-weight: 900;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .featured-copy h3 {
+      margin: 14px 0 12px;
+      font-size: clamp(2.2rem, 4vw, 4.2rem);
+      line-height: 0.92;
+    }
+
+    .title-icon {
+      display: inline-grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: 13px;
+      color: var(--accent);
+      background: rgba(8, 23, 48, 0.72);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .featured-copy p,
+    .card p,
+    .download-card p,
+    .muted {
+      color: var(--muted);
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      width: fit-content;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge.dev {
+      color: #ffeab0;
+      background: rgba(60, 46, 11, 0.7);
+      border-color: rgba(255, 224, 138, 0.22);
+    }
+
+    .script-card,
+    .download-card {
+      min-height: 100%;
+      padding: 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .script-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .script-card:hover,
+    .download-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--line-bright);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.44), 0 0 34px rgba(56, 189, 248, 0.12);
+    }
+
+    .script-card.hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .app-icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(94, 234, 212, 0.22), transparent 55%),
+        linear-gradient(180deg, rgba(20, 45, 84, 1), rgba(7, 13, 31, 1));
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status.testing { color: var(--gold); }
+    .status.patched { color: var(--danger); }
+
+    .meta,
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+
+    .chip {
+      padding: 8px 11px;
+      color: #d9f5ff;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .code {
+      margin: 18px 0 16px;
+      padding: 14px 15px;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      border-radius: 14px;
+      color: #bdf6ff;
+      background: rgba(3, 10, 22, 0.86);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .btn-row {
+      justify-content: flex-start;
+      margin-top: auto;
+    }
+
+    .btn-row .btn { flex: 1 1 140px; }
+    .download-card p { min-height: 82px; }
+
+    #downloads .grid {
+      gap: 26px;
+    }
+
+    #downloads .download-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 30px;
+    }
+
+    #downloads .download-card .badge {
+      margin-bottom: 8px;
+    }
+
+    #downloads .download-card h3,
+    #downloads .download-card p {
+      margin-bottom: 0;
+    }
+
+    #downloads .download-card .trust-row {
+      justify-content: flex-start;
+      margin: 4px 0 8px;
+    }
+
+    #downloads .download-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 32px 0 46px;
+      color: var(--soft);
+      font-weight: 700;
+    }
+
+    .footer-love {
+      justify-content: center;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .heart {
+      color: #fb7185;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(420px, calc(100vw - 36px));
+      padding: 15px 17px;
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: 18px;
+      color: white;
+      background: rgba(4, 16, 26, 0.94);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      backdrop-filter: blur(16px);
+      font-weight: 900;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-card {
+      width: min(660px, 100%);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: #061225;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1;
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
+
+    .modal pre {
+      overflow: auto;
+      max-height: 270px;
+      margin: 16px 0 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: #bdf6ff;
+      background: #02080d;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.55;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 86px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+
+    .back-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 12px rgba(94, 234, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes floatMark {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 960px) {
+      .nav { border-radius: 24px; }
+
+      .nav-links {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: calc(100% + 10px);
+        display: none;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(3, 12, 28, 0.96);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-grid; }
+
+      .featured {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(var(--maxw), calc(100% - 22px));
+        max-width: calc(100% - 22px);
+      }
+
+      .nav {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 12px;
+      }
+
+      .brand span:last-child { display: none; }
+
+      .hero {
+        min-height: auto;
+        padding-top: 44px;
+      }
+
+      .hero-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 34px 16px 22px;
+      }
+
+      .hero-mark {
+        width: 104px;
+        height: 104px;
+        border-radius: 26px;
+      }
+
+      .hero-mark .logo {
+        width: 62px;
+        height: 62px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 16vw, 3.4rem);
+        overflow-wrap: anywhere;
+      }
+
+      .hero-meta { letter-spacing: 0.16em; }
+
+      .hero-actions {
+        width: 100%;
+        margin: 24px 0 34px;
+      }
+
+      .hero-actions .hero-cta {
+        flex: 1 1 148px;
+        min-width: min(148px, 100%);
+      }
+
+      .hero-subtitle {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.98rem;
+        overflow-wrap: break-word;
+      }
+
+      .ticker,
+      .search {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .search input {
+        height: 46px;
+        padding: 0 4px 0 12px;
+      }
+
+      .search button {
+        min-width: 58px;
+        height: 44px;
+        font-size: 0.84rem;
+      }
+
+      .stats-row .stat {
+        flex: 1 1 142px;
+        min-width: min(142px, 100%);
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-media,
+      .featured-image { min-height: 280px; }
+      .featured-copy { padding: 22px; }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-head .line { height: 1px; }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Astra Scripts home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Astra logo">
+            <path d="M32 8 38.2 25.8 56 32 38.2 38.2 32 56 25.8 38.2 8 32 25.8 25.8 32 8Z" fill="url(#g1)" />
+            <path d="M23 46 32 20 41 46h-6l-1.7-5.5h-2.6L29 46h-6Zm8.4-10.6h1.2L32 30.5l-.6 4.9Z" fill="#07111f" opacity="0.88" />
+            <path d="M14 42c9 8 27 8 38-2" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round" opacity="0.72" />
+            <circle cx="49" cy="20" r="3.6" fill="#facc15" />
+            <defs>
+              <linearGradient id="g1" x1="8" y1="8" x2="56" y2="56">
+                <stop stop-color="#f7fbff" />
+                <stop offset="0.5" stop-color="#5eead4" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span>Astra <em>Scripts</em></span>
+      </a>
+
+      <div id="navLinks" class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#featured">Featured</a>
+        <a href="#scripts">Scripts</a>
+        <a href="#other-games">Other Games</a>
+        <a href="#downloads">Top Executors</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle glow">G</button>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu">=</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero wrap">
+      <div class="hero-card glass reveal">
+        <div class="hero-mark" aria-hidden="true">
+          <svg class="logo" viewBox="0 0 64 64">
+            <path d="M32 8 38.2 25.8 56 32 38.2 38.2 32 56 25.8 38.2 8 32 25.8 25.8 32 8Z" fill="url(#g2)" />
+            <path d="M23 46 32 20 41 46h-6l-1.7-5.5h-2.6L29 46h-6Zm8.4-10.6h1.2L32 30.5l-.6 4.9Z" fill="#07111f" opacity="0.88" />
+            <path d="M14 42c9 8 27 8 38-2" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round" opacity="0.72" />
+            <circle cx="49" cy="20" r="3.6" fill="#facc15" />
+            <defs>
+              <linearGradient id="g2" x1="8" y1="8" x2="56" y2="56">
+                <stop stop-color="#f7fbff" />
+                <stop offset="0.5" stop-color="#5eead4" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="eyebrow"><span class="status-dot"></span> Updated daily script hub</div>
+        <h1>ASTRA <span class="accent">SCRIPTS</span></h1>
+        <p class="hero-subtitle">
+          Working & Trusted Scripts <span class="hero-sparkle" aria-hidden="true">&#10022;</span>
+        </p>
+        <div class="hero-meta">Mobile support - fast updates - executor ready</div>
+
+        <div class="ticker" aria-label="Live updates">
+          <div class="ticker-track">
+            <span class="ticker-item"><span class="ticker-icon">&#10022;</span>Adopt Me Hub Script</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10052;</span>Adopt Me Trade Frezee</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8644;</span>Adopt Me Fake Trade</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8224;</span>MM2 Eclipse</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9733;</span>Pet Simulator 99</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9679;</span>Blade Ball Pulse</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8776;</span>Blox Fruits Wave</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10047;</span>Grow A Garden 2 Farm Scripts</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10043;</span>Grow A Garden 2 Dupe Scripts</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9678;</span>Universal Hub</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10022;</span>Adopt Me Hub Script</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10052;</span>Adopt Me Trade Frezee</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8644;</span>Adopt Me Fake Trade</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8224;</span>MM2 Eclipse</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9733;</span>Pet Simulator 99</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9679;</span>Blade Ball Pulse</span>
+            <span class="ticker-item"><span class="ticker-icon">&#8776;</span>Blox Fruits Wave</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10047;</span>Grow A Garden 2 Farm Scripts</span>
+            <span class="ticker-item"><span class="ticker-icon">&#10043;</span>Grow A Garden 2 Dupe Scripts</span>
+            <span class="ticker-item"><span class="ticker-icon">&#9678;</span>Universal Hub</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="hero-cta" href="#scripts">Browse Scripts</a>
+          <a class="hero-cta secondary" href="#downloads">Get Executor</a>
+        </div>
+
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search script, game, status..." autocomplete="off" />
+          <button id="searchBtn" type="button" aria-label="Search">Go</button>
+        </div>
+
+        <div class="filters" aria-label="Script filters">
+          <button class="tag-filter active" type="button" data-filter="all">All</button>
+          <button class="tag-filter" type="button" data-filter="popular">Popular</button>
+          <button class="tag-filter" type="button" data-filter="new">New</button>
+          <button class="tag-filter" type="button" data-filter="mobile">Mobile</button>
+        </div>
+
+        <div class="stats-row" aria-label="Site stats">
+          <div class="stat">
+            <strong id="totalCopiesVisual" class="counter">1.2K+</strong>
+            <span>Total copies</span>
+          </div>
+          <div class="stat">
+            <strong class="counter" data-target="98">0</strong>
+            <span>Working rate</span>
+          </div>
+          <div class="stat">
+            <strong id="liveVisitors" class="counter">284+</strong>
+            <span>Online now</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="wrap reveal">
+      <div class="section-head">
+        <h2>Featured Script</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="featured glass">
+        <div class="feature-media">
+          <img class="featured-image" src="adopt-me-hub.png" alt="Adopt Me Hub Script interface preview" />
+        </div>
+
+        <div class="featured-copy">
+          <span class="badge">#1 this hour</span>
+          <h3 id="featuredTitle"><span class="title-icon">&#10022;</span>Adopt Me Hub Script</h3>
+          <p>
+            The main multifunctional script for Adopt Me. Combines the majority of popular features in one convenient hub, including various exploits, utilities, and a powerful pet dupe system.
+          </p>
+          <div class="meta">
+            <span class="chip">v4.2</span>
+            <span class="chip">Verified</span>
+            <span class="chip">Mobile ready</span>
+          </div>
+          <div class="code" id="featuredCode">loadstring(game:HttpGet("https://raw.githubusercontent.com/ofkotov/ofkotov/refs/heads/main/AdoptMePetSpawner"))()</div>
+          <div class="btn-row">
+            <button class="btn copy-featured" type="button" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/ofkotov/ofkotov/refs/heads/main/AdoptMePetSpawner"))()'>Copy Featured</button>
+            <button class="btn secondary preview-featured" type="button">Preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scripts" class="wrap reveal">
+      <div class="section-head">
+        <h2>Script Library</h2>
+        <div class="line"></div>
+      </div>
+
+      <div id="scriptGrid" class="grid grid-2"></div>
+    </section>
+
+    <section id="other-games" class="wrap reveal">
+      <div class="section-head">
+        <h2>Other Game Scripts</h2>
+        <div class="line"></div>
+      </div>
+
+      <div id="otherGameGrid" class="grid grid-2"></div>
+    </section>
+
+    <section id="downloads" class="wrap reveal">
+      <div class="section-head">
+        <h2><span class="gradient-word">Top</span> Executors</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="download-card glass">
+          <span class="badge">Android</span>
+          <div class="status"><span class="status-dot"></span>Ready</div>
+          <h3>Delta Executor</h3>
+          <p>Delta for Android with mobile-ready setup, fast script loading, and undetect status notes.</p>
+          <div class="trust-row">
+            <span class="chip">Undetect</span>
+            <span class="chip">Android</span>
+            <span class="chip">Fast</span>
+          </div>
+          <div class="code executor-url" aria-label="Delta Executor Android link"></div>
+          <!-- Вставьте ссылку для Delta Executor Android после href= -->
+          <a id="deltaAndroidDownload" class="btn executor-download" href="https://deltaexploits.gg/delta-executor-android">Get Delta</a>
+        </article>
+
+        <article class="download-card glass">
+          <span class="badge">iOS</span>
+          <div class="status"><span class="status-dot"></span>Ready</div>
+          <h3>Delta Executor iOS</h3>
+          <p>iOS mobile executor with quick setup notes and undetect support updates.</p>
+          <div class="trust-row">
+            <span class="chip">Working</span>
+            <span class="chip">iOS</span>
+            <span class="chip">Undetect</span>
+          </div>
+          <div class="code executor-url" aria-label="Delta Executor iOS link"></div>
+          <!-- Вставьте ссылку для Delta Executor iOS после href= -->
+          <a id="deltaIosDownload" class="btn executor-download" href="https://deltaexploits.gg/delta-executor-ios">Get Delta iOS</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-love wrap">
+    <span>Made with love <span class="heart">&hearts;</span></span>
+  </footer>
+
+  <button id="backTop" class="back-top" type="button" aria-label="Back to top">^</button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span>OK</span>
+    <span id="toastText">Copied</span>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge">Preview</span>
+          <h2 id="modalTitle">Script</h2>
+        </div>
+        <button id="closeModal" class="icon-btn" type="button" aria-label="Close preview">X</button>
+      </div>
+      <p id="modalText" class="muted"></p>
+      <pre id="modalCode"></pre>
+      <div class="btn-row">
+        <button id="modalCopy" class="btn" type="button">Copy Script</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const adoptMeScripts = [
+      {
+        name: "Adopt Me Trade Frezee",
+        titleIcon: "&#10052;",
+        icon: "FRZ",
+        status: "Working",
+        category: "popular",
+        version: "v2.6",
+        tags: ["Trade", "Freeze", "Verified"],
+        detail: "Freezes the other player's trade screen during an active trade. This allows you to remove your own pets from the trade and accept it anyway. Can be used to trade low-value pets (like a dog) for expensive ones.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/q7AzToUd/raw\"))()"
+      },
+      {
+        name: "Adopt Me Fake Trade",
+        titleIcon: "&#8644;",
+        icon: "FAK",
+        status: "Working",
+        category: "new",
+        version: "v1.4",
+        tags: ["Trade", "New", "Mobile"],
+        detail: "Sends a fake trade offer to another player. The victim sees the pets you ''offer'', but in reality, you put nothing into the trade. You receive whatever the other player offers while losing nothing yourself.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/q7AzToUd/raw\"))()"
+      }
+    ];
+
+    const otherGameScripts = [
+      {
+        name: "MM2 Overdrive",
+        titleIcon: "&#8224;",
+        icon: "MM2",
+        status: "Working",
+        category: "popular",
+        version: "v3.8",
+        tags: ["ESP", "Fast", "Updated"],
+        detail: "A full cracked version of the popular paid Overdrive script for Murder Mystery 2. Contains all available functions and exploits without requiring a key. Includes the complete feature set of the original premium script.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/17kqrGQ4/raw\"))()"
+      },
+      {
+        name: "Pet Simulator 99",
+        titleIcon: "&#9733;",
+        icon: "PS",
+        status: "New",
+        category: "new",
+        version: "v1.1",
+        tags: ["Beta", "Farm", "New"],
+        detail: "A new release slot for Pet Simulator tools, farming commands, or a tutorial.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/17kqrGQ4/raw\"))()"
+      },
+      {
+        name: "Blade Ball Pulse",
+        titleIcon: "&#9679;",
+        icon: "BB",
+        status: "Working",
+        category: "mobile",
+        version: "v2.0",
+        tags: ["Mobile", "Auto", "Stable"],
+        detail: "Mobile-friendly card styling for Blade Ball scripts and quick updates.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/17kqrGQ4/raw\"))()"
+      },
+      {
+        name: "Blox Fruits Wave",
+        titleIcon: "&#8776;",
+        icon: "BF",
+        status: "Testing",
+        category: "new",
+        version: "v0.9",
+        tags: ["Testing", "Sea", "Quest"],
+        detail: "A testing status card for unreleased or experimental script builds.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/17kqrGQ4/raw\"))()"
+      },
+      {
+        name: "Grow A Garden 2 Farm Scripts",
+        titleIcon: "&#10047;",
+        icon: "GAG",
+        status: "Working",
+        category: "popular",
+        version: "v2.4",
+        tags: ["Farm", "Garden", "Auto"],
+        detail: "Grow A Garden 2 farming script slot for auto-farm utilities, seeds, and resource loops.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/g64WIQOU/raw\"))()"
+      },
+      {
+        name: "Grow A Garden 2 Dupe Scripts",
+        titleIcon: "&#10043;",
+        icon: "G2D",
+        status: "Testing",
+        category: "new",
+        version: "v1.2",
+        tags: ["Dupe", "Garden", "Beta"],
+        detail: "Grow A Garden 2 dupe script card with testing status and preview/copy controls.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/g64WIQOU/raw\"))()"
+      },
+      {
+        name: "Universal Hub",
+        titleIcon: "&#9678;",
+        icon: "UNI",
+        status: "Working",
+        category: "mobile",
+        version: "v5.0",
+        tags: ["Universal", "Mobile", "Clean UI"],
+        detail: "Use this as your general-purpose script card for games without a dedicated section.",
+        code: "loadstring(game:HttpGet(\"https://pastefy.app/q7AzToUd/raw\"))()"
+      }
+    ];
+
+    const scripts = [...adoptMeScripts, ...otherGameScripts];
+
+    const scriptGrid = document.querySelector("#scriptGrid");
+    const otherGameGrid = document.querySelector("#otherGameGrid");
+    const searchInput = document.querySelector("#searchInput");
+    const toast = document.querySelector("#toast");
+    const toastText = document.querySelector("#toastText");
+    const modal = document.querySelector("#modal");
+    const modalTitle = document.querySelector("#modalTitle");
+    const modalText = document.querySelector("#modalText");
+    const modalCode = document.querySelector("#modalCode");
+    const modalCopy = document.querySelector("#modalCopy");
+    const totalCopiesVisual = document.querySelector("#totalCopiesVisual");
+    const liveVisitors = document.querySelector("#liveVisitors");
+
+    document.querySelectorAll(".executor-download").forEach((link) => {
+      const urlPreview = link.closest(".download-card").querySelector(".executor-url");
+      if (urlPreview) urlPreview.textContent = link.getAttribute("href") || "";
+    });
+
+    let activeFilter = "all";
+    let currentCopy = "";
+    let localCopies = Number(localStorage.getItem("astraCopies") || "0");
+    let visualTotalCopies = Math.max(1200, Number(localStorage.getItem("astraVisualTotalCopies") || "1200"));
+    visualTotalCopies += Math.floor(Math.random() * 18) + 7;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createScriptCards(list) {
+      return list.map((script) => `
+        <article class="script-card glass" data-name="${escapeAttr(script.name.toLowerCase())}" data-category="${escapeAttr(script.category)}" data-title="${escapeAttr(script.name)}">
+          <div class="card-top">
+            <div class="app-icon">${escapeHtml(script.icon)}</div>
+            <span class="badge ${script.status === "Testing" ? "dev" : ""}">${script.version}</span>
+          </div>
+          <div class="status ${script.status === "Testing" ? "testing" : ""}">
+            <span class="status-dot"></span>${escapeHtml(script.status)}
+          </div>
+          <h3><span class="title-icon">${script.titleIcon || "&#10022;"}</span>${escapeHtml(script.name)}</h3>
+          <div class="meta">
+            ${script.tags.map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`).join("")}
+          </div>
+          <p>${escapeHtml(script.detail)}</p>
+          <div class="code">${escapeHtml(script.code)}</div>
+          <div class="btn-row">
+            <button class="btn copy-btn" type="button" data-name="${escapeAttr(script.name)}" data-copy="${escapeAttr(script.code)}">Copy</button>
+            <button class="btn secondary preview-btn" type="button" data-name="${escapeAttr(script.name)}">Preview</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderScripts() {
+      scriptGrid.innerHTML = createScriptCards(adoptMeScripts);
+      otherGameGrid.innerHTML = createScriptCards(otherGameScripts);
+
+      document.querySelectorAll(".copy-btn").forEach((button) => {
+        button.addEventListener("click", () => copyScript(button.dataset.copy, button.dataset.name, button));
+      });
+
+      document.querySelectorAll(".preview-btn").forEach((button) => {
+        const script = scripts.find((item) => item.name === button.dataset.name);
+        button.addEventListener("click", () => {
+          if (script) openModal(script);
+        });
+      });
+
+      applyFilters();
+    }
+
+    function escapeAttr(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    }
+
+    function formatCompactCount(value) {
+      if (value >= 1000) {
+        const compact = (value / 1000).toFixed(value < 10000 ? 1 : 0).replace(".0", "");
+        return `${compact}K+`;
+      }
+
+      return `${value}+`;
+    }
+
+    function updateVisualTotalCopies() {
+      localStorage.setItem("astraVisualTotalCopies", String(visualTotalCopies));
+      totalCopiesVisual.textContent = formatCompactCount(visualTotalCopies);
+    }
+
+    async function copyScript(code, name, button) {
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = code;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+
+      localCopies += 1;
+      visualTotalCopies += Math.floor(Math.random() * 5) + 2;
+      localStorage.setItem("astraCopies", String(localCopies));
+      updateVisualTotalCopies();
+      showToast(`${name} copied`);
+
+      if (button) {
+        const original = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1200);
+      }
+    }
+
+    function openModal(script) {
+      currentCopy = script.code;
+      modalTitle.textContent = script.name;
+      modalText.textContent = script.detail;
+      modalCode.textContent = script.code;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll(".script-card").forEach((card) => {
+        const script = scripts.find((item) => item.name === card.dataset.title);
+        if (!script) return;
+
+        const haystack = `${script.name} ${script.status} ${script.category} ${script.tags.join(" ")} ${script.detail}`.toLowerCase();
+        const matchesSearch = haystack.includes(query);
+        const matchesFilter = activeFilter === "all" || script.category === activeFilter || script.tags.map((tag) => tag.toLowerCase()).includes(activeFilter);
+        card.classList.toggle("hidden", !(matchesSearch && matchesFilter));
+      });
+    }
+
+    document.querySelectorAll(".tag-filter").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tag-filter").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    document.querySelector("#searchBtn").addEventListener("click", applyFilters);
+
+    document.querySelector(".copy-featured").addEventListener("click", (event) => {
+      copyScript(event.currentTarget.dataset.copy, "Featured script", event.currentTarget);
+    });
+
+    document.querySelector(".preview-featured").addEventListener("click", () => {
+      openModal({
+        name: "Adopt Me Hub Script",
+        detail: "Featured Adopt Me hub preview. Replace this with your strongest Adopt Me script or newest release.",
+        code: document.querySelector("#featuredCode").textContent
+      });
+    });
+
+    document.querySelector("#closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    modalCopy.addEventListener("click", () => copyScript(currentCopy, modalTitle.textContent, modalCopy));
+
+    document.querySelector("#menuBtn").addEventListener("click", () => {
+      document.querySelector("#navLinks").classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => document.querySelector("#navLinks").classList.remove("open"));
+    });
+
+    document.querySelector("#themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("low-glow");
+      const lowGlow = document.body.classList.contains("low-glow");
+      document.body.style.setProperty("--mx", lowGlow ? "50%" : "76%");
+      document.body.style.setProperty("--my", lowGlow ? "50%" : "18%");
+      showToast(lowGlow ? "Glow centered" : "Glow follows cursor");
+    });
+
+    const backTop = document.querySelector("#backTop");
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 520);
+      const sections = [...document.querySelectorAll("#home, main section")];
+      const links = [...document.querySelectorAll(".nav-links a")];
+      let current = "home";
+
+      sections.forEach((section) => {
+        const top = section.offsetTop;
+        const bottom = top + section.offsetHeight;
+        const marker = window.scrollY + window.innerHeight * 0.35;
+        if (marker >= top && marker < bottom) {
+          current = section.id || current;
+        }
+      });
+
+      links.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${current}`));
+    });
+
+    document.addEventListener("mousemove", (event) => {
+      if (document.body.classList.contains("low-glow")) return;
+      document.body.style.setProperty("--mx", `${(event.clientX / window.innerWidth) * 100}%`);
+      document.body.style.setProperty("--my", `${(event.clientY / window.innerHeight) * 100}%`);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    reveals.forEach((item) => revealObserver.observe(item));
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = Number(element.dataset.target || 0);
+        const suffix = target === 98 ? "%" : "+";
+        let value = 0;
+        const step = Math.max(1, Math.ceil(target / 42));
+
+        function tick() {
+          value = Math.min(target, value + step);
+          element.textContent = `${value}${suffix}`;
+          if (value < target) requestAnimationFrame(tick);
+        }
+
+        tick();
+        counterObserver.unobserve(element);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll("[data-target]").forEach((item) => counterObserver.observe(item));
+
+    setInterval(() => {
+      const base = Number(liveVisitors.textContent.replace(/\D/g, "")) || 284;
+      const change = Math.floor(Math.random() * 9) - 3;
+      liveVisitors.textContent = `${Math.max(190, base + change)}+`;
+    }, 2800);
+
+    setInterval(() => {
+      visualTotalCopies += Math.floor(Math.random() * 8) + 3;
+      updateVisualTotalCopies();
+    }, 3600);
+
+    updateVisualTotalCopies();
+    renderScripts();
+  </script>
+</body>
+</html>
