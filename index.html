@@ -1080,7 +1080,7 @@
 
       <div id="navLinks" class="nav-links">
         <a class="active" href="#home">Home</a>
-        <a href="#featured">MM2 Pulse Hub</a>
+        <a href="#featured">Script of the Week</a>
         <a href="#places">Places</a>
         <a href="#downloads">Top Executors</a>
       </div>
@@ -1112,7 +1112,7 @@
         </div>
 
         <div class="hero-actions">
-          <a class="hero-cta" href="#featured">Get MM2 Pulse Hub</a>
+          <a class="hero-cta" href="#featured">Script of the Week</a>
           <a class="hero-cta secondary" href="#places">Browse Places</a>
         </div>
 
@@ -1156,30 +1156,14 @@
           <span class="snow-a">&#10052;</span>
           <span class="snow-b">&#10053;</span>
           <div>
-            <div class="big">&#128298;</div>
-            <div class="label">Murder Mystery 2</div>
+            <div class="big"></div>
+            <div class="label"></div>
           </div>
           <span class="gift">&#127873;</span>
           <span class="tree">&#127876;</span>
         </div>
 
-        <div class="featured-copy">
-          <span class="badge">#1 this hour</span>
-          <h3 id="featuredTitle"><span class="title-icon">&#10024;</span>MM2 Pulse Hub</h3>
-          <p>
-            A top-tier, keyless hub for Murder Mystery 2. Skip the key system and jump straight into the action with your favorite tools in one convenient hub.
-          </p>
-          <div class="meta">
-            <span class="chip">v4.2</span>
-            <span class="chip">Verified</span>
-            <span class="chip">Mobile ready</span>
-          </div>
-          <div class="code" id="featuredCode">loadstring(game:HttpGet("https://pastefy.app/NaY7CRlz/raw"))()</div>
-          <div class="btn-row">
-            <button class="btn copy-featured" type="button" data-copy='loadstring(game:HttpGet("https://pastefy.app/NaY7CRlz/raw"))()'>Copy MM2 Pulse Hub</button>
-            <button class="btn secondary preview-featured" type="button">Preview</button>
-          </div>
-        </div>
+        <div class="featured-copy"></div>
       </div>
     </section>
 
@@ -1315,6 +1299,18 @@
             tags: ["Godly", "Random", "StarPets"],
             detail: "Try your luck with random Godly items, from affordable picks to rare, high-value collectibles. Advertised as a StarPets exploit, the script brings a bot into your server to deliver items at the press of a button. Every drop comes down to luck.",
             code: "loadstring(game:HttpGet(\"https://pastefy.app/zBDqaunw/raw\"))()"
+          },
+          {
+            name: "MM2 Freeze Trade",
+            featured: true,
+            titleIcon: "❄️",
+            icon: "FRZ",
+            status: "Info only",
+            category: "new",
+            version: "New",
+            tags: ["Freeze", "Trade", "Fast"],
+            detail: "Freeze Trade is a Murder Mystery 2 exploit that allows players to steal valuable items during a trade.",
+			code: "loadstring(game:HttpGet(\"https://pastefy.app/NaY7CRlz/raw\"))()"
           }
         ]
       },
@@ -1419,6 +1415,28 @@
       return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     }
 
+    function renderTags(tags) {
+      return tags.map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`).join("");
+    }
+
+    function renderFeatured() {
+      const script = scripts.find((item) => item.featured);
+      const section = document.querySelector("#featured");
+      if (!script) {
+        section.hidden = true;
+        return;
+      }
+
+      section.querySelector(".big").textContent = script.titleIcon;
+      section.querySelector(".label").textContent = script.place;
+      section.querySelector(".featured-copy").innerHTML = `
+        <span class="badge">${escapeHtml(script.status)}</span>
+        <h3 id="featuredTitle"><span class="title-icon" aria-hidden="true">${escapeHtml(script.titleIcon)}</span>${escapeHtml(script.name)}</h3>
+        <p>${escapeHtml(script.detail)}</p>
+        <div class="meta">${renderTags(script.tags)}</div>
+      `;
+    }
+
     function createScriptCards(list) {
       return list.map((script) => `
         <article class="script-card glass" data-name="${escapeAttr(script.name.toLowerCase())}" data-category="${escapeAttr(script.category)}" data-title="${escapeAttr(script.name)}">
@@ -1430,15 +1448,15 @@
             <span class="status-dot"></span>${escapeHtml(script.status)}
           </div>
           <h3><span class="title-icon">${escapeHtml(script.titleIcon || "✨")}</span>${escapeHtml(script.name)}</h3>
-          <div class="meta">
-            ${script.tags.map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`).join("")}
-          </div>
+          <div class="meta">${renderTags(script.tags)}</div>
           <p>${escapeHtml(script.detail)}</p>
-          <div class="code">${escapeHtml(script.code)}</div>
-          <div class="btn-row">
-            <button class="btn copy-btn" type="button" data-name="${escapeAttr(script.name)}" data-copy="${escapeAttr(script.code)}">Copy</button>
-            <button class="btn secondary preview-btn" type="button" data-name="${escapeAttr(script.name)}">Preview</button>
-          </div>
+          ${script.status !== "Info only" && script.code ? `
+            <div class="code">${escapeHtml(script.code)}</div>
+            <div class="btn-row">
+              <button class="btn copy-btn" type="button" data-name="${escapeAttr(script.name)}" data-copy="${escapeAttr(script.code)}">Copy</button>
+              <button class="btn secondary preview-btn" type="button" data-name="${escapeAttr(script.name)}">Preview</button>
+            </div>
+          ` : ""}
         </article>
       `).join("");
     }
@@ -1597,18 +1615,6 @@
     searchInput.addEventListener("input", applyFilters);
     document.querySelector("#searchBtn").addEventListener("click", applyFilters);
 
-    document.querySelector(".copy-featured").addEventListener("click", (event) => {
-      copyScript(event.currentTarget.dataset.copy, "MM2 Pulse Hub", event.currentTarget);
-    });
-
-    document.querySelector(".preview-featured").addEventListener("click", () => {
-      openModal({
-        name: "MM2 Pulse Hub",
-        detail: "A top-tier, keyless hub for Murder Mystery 2. Skip the key system and jump straight into the action with your favorite tools in one convenient hub.",
-        code: document.querySelector("#featuredCode").textContent
-      });
-    });
-
     document.querySelector("#closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", (event) => {
       if (event.target === modal) closeModal();
@@ -1726,6 +1732,7 @@
     }, 3600);
 
     buildSnow();
+    renderFeatured();
     renderTicker();
     updateVisualTotalCopies();
     renderPlaces();
